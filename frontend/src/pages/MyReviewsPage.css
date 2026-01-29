@@ -1,0 +1,250 @@
+.my-reviews-page {
+  min-height: 100vh;
+  padding: 8rem 4rem 4rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.my-reviews-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 3rem;
+  gap: 2rem;
+}
+
+.my-reviews-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.my-reviews-subtitle {
+  font-size: 1rem;
+  color: var(--cream-muted);
+}
+
+/* Reviews List */
+.reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.review-item {
+  display: flex;
+  gap: 2rem;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(196, 136, 58, 0.1);
+  border-radius: 8px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.review-item:hover {
+  border-color: rgba(196, 136, 58, 0.25);
+}
+
+.review-item-main {
+  flex: 1;
+}
+
+.review-item-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.review-item-bar {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+.review-item-bar a {
+  color: var(--cream);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.review-item-bar a:hover {
+  color: var(--amber);
+}
+
+.review-item-location {
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+
+.review-item-title {
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+}
+
+.review-item-content {
+  font-size: 0.95rem;
+  color: var(--cream-muted);
+  line-height: 1.7;
+  margin-bottom: 1.25rem;
+}
+
+.review-item-footer {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.review-item-date {
+  font-size: 0.85rem;
+  color: var(--cream-muted);
+}
+
+/* Actions */
+.review-item-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.action-btn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 1px solid rgba(196, 136, 58, 0.2);
+  border-radius: 6px;
+  color: var(--cream-muted);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.action-btn:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.action-btn.delete:hover {
+  border-color: var(--error);
+  color: var(--error);
+}
+
+/* Loading */
+.loading-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.loading-item {
+  height: 180px;
+  background: linear-gradient(
+    90deg,
+    var(--bg-secondary) 0%,
+    rgba(196, 136, 58, 0.05) 50%,
+    var(--bg-secondary) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 8px;
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 5rem 2rem;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border: 1px solid rgba(196, 136, 58, 0.1);
+}
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--cream);
+  margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+  color: var(--cream-muted);
+}
+
+/* Delete Modal */
+.delete-modal {
+  background: var(--bg-secondary);
+  border: 1px solid rgba(196, 136, 58, 0.2);
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 400px;
+  width: 100%;
+  animation: scaleIn 0.2s ease-out;
+}
+
+.delete-modal h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--cream);
+  margin-bottom: 0.75rem;
+}
+
+.delete-modal p {
+  color: var(--cream-muted);
+  margin-bottom: 1.5rem;
+}
+
+.delete-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.btn-delete {
+  background: var(--error);
+  color: white;
+  border: none;
+  padding: 0.875rem 1.5rem;
+}
+
+.btn-delete:hover {
+  background: #c0392b;
+}
+
+@media (max-width: 768px) {
+  .my-reviews-page {
+    padding: 7rem 1.5rem 3rem;
+  }
+
+  .my-reviews-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .my-reviews-header .btn {
+    align-self: flex-start;
+  }
+
+  .review-item {
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.5rem;
+  }
+
+  .review-item-actions {
+    flex-direction: row;
+  }
+
+  .delete-modal {
+    margin: 1rem;
+  }
+}

@@ -1,0 +1,37 @@
+.star-rating-container {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.star-rating {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.star-rating:not(.readonly) .star {
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.star-rating:not(.readonly) .star:hover {
+  transform: scale(1.15);
+}
+
+.star-filled {
+  fill: var(--amber);
+  color: var(--amber);
+}
+
+.star-empty {
+  fill: transparent;
+  color: var(--amber);
+  stroke-width: 1.5;
+}
+
+.star-value {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--amber);
+}
